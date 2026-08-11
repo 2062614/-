@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>给你的一封信 💌</title>
+  <meta name="description" content="一封写给你的告白信">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 背景画布：星空 + 飘浮爱心 -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- 背景音乐开关 -->
+  <button id="music-toggle" class="music-btn" aria-label="背景音乐开关" title="点击播放/暂停背景音乐">
+    <span id="music-icon">🎵</span>
+  </button>
+
+  <!-- 主内容：分屏切换 -->
+  <main id="app">
+
+    <!-- 第一屏：开场 -->
+    <section class="screen active" id="screen-intro">
+      <p class="subtitle fade-in">一封写给你的信</p>
+      <h1 class="title fade-in delay-1">嗨，那个让我心动的你</h1>
+      <p class="hint fade-in delay-2">慢慢往下滑，听我把话说完 💌</p>
+      <button class="btn-primary fade-in delay-3" id="start-btn">开启这封信</button>
+    </section>
+
+    <!-- 第二屏：告白话语（打字机效果）-->
+    <section class="screen" id="screen-letter">
+      <div class="card glass">
+        <h2 class="card-title">致最可爱的你</h2>
+        <div class="letter-wrap">
+          <p id="typed-text" class="letter-text"></p><span class="cursor">|</span>
+        </div>
+        <button class="btn-primary next-btn hidden" id="letter-next">继续往下看 →</button>
+      </div>
+    </section>
+
+    <!-- 第三屏：核心问题 -->
+    <section class="screen" id="screen-question">
+      <h2 class="big-question">那么……<br>你愿意做我的女朋友吗？</h2>
+      <div class="btn-row">
+        <button class="btn-yes" id="yes-btn">我愿意 💕</button>
+        <button class="btn-no" id="no-btn">再想想…</button>
+      </div>
+      <p class="hint tease" id="tease-text"></p>
+    </section>
+
+    <!-- 第四屏：接受表白 -->
+    <section class="screen" id="screen-yes">
+      <h2 class="final-title">我好幸福 🎉</h2>
+      <p class="final-text">
+        从今往后，我会把所有的温柔都留给你。<br>
+        谢谢你，愿意走进我的世界。
+      </p>
+      <div class="hearts-row">❤️&nbsp;💖&nbsp;💕&nbsp;💞&nbsp;❤️</div>
+      <button class="btn-primary" id="restart-btn">再看一遍</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

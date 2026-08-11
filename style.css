@@ -1,0 +1,349 @@
+/* ====== 基础重置 ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --pink: #ff6b9d;
+  --pink-soft: #ffd6e8;
+  --red: #ff4757;
+  --gold: #ffd700;
+  --bg-1: #1a0a2e;
+  --bg-2: #2d1b4e;
+  --bg-3: #0f0518;
+  --text: #fff5f8;
+  --text-dim: rgba(255, 245, 248, 0.7);
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  font-family: "Noto Serif SC", serif;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
+  background-attachment: fixed;
+}
+
+body {
+  position: relative;
+}
+
+/* ====== 背景画布 ====== */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ====== 音乐开关 ====== */
+.music-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 107, 157, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 100;
+  transition: transform 0.3s ease, background 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.music-btn:hover {
+  transform: scale(1.1);
+  background: rgba(255, 107, 157, 0.25);
+}
+.music-btn.playing {
+  animation: spin 4s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ====== 主容器与分屏 ====== */
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.8s ease;
+}
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  position: relative;
+}
+
+/* ====== 文字样式 ====== */
+.subtitle {
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  letter-spacing: 0.4em;
+  color: var(--pink-soft);
+  margin-bottom: 18px;
+  opacity: 0.85;
+}
+
+.title {
+  font-family: "Ma Shan Zheng", cursive;
+  font-size: clamp(2rem, 7vw, 4rem);
+  font-weight: 400;
+  background: linear-gradient(90deg, #fff 0%, var(--pink-soft) 50%, var(--pink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(255, 107, 157, 0.3);
+  margin-bottom: 30px;
+  line-height: 1.3;
+}
+
+.hint {
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  color: var(--text-dim);
+  margin-bottom: 30px;
+  letter-spacing: 0.1em;
+}
+
+/* ====== 按钮 ====== */
+.btn-primary {
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--pink) 0%, #ff8fab 50%, var(--red) 100%);
+  box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4), 0 0 0 0 rgba(255, 107, 157, 0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  letter-spacing: 0.1em;
+  animation: pulse 2.5s infinite;
+}
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 30px rgba(255, 71, 87, 0.55);
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4), 0 0 0 0 rgba(255, 107, 157, 0.5); }
+  70%  { box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4), 0 0 0 20px rgba(255, 107, 157, 0); }
+  100% { box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4), 0 0 0 0 rgba(255, 107, 157, 0); }
+}
+
+/* ====== 玻璃拟态卡片 ====== */
+.card {
+  max-width: 620px;
+  width: 100%;
+  padding: 40px 32px;
+  border-radius: 24px;
+}
+.glass {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.card-title {
+  font-family: "Ma Shan Zheng", cursive;
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  font-weight: 400;
+  color: var(--pink-soft);
+  margin-bottom: 24px;
+}
+
+/* ====== 打字机文本 ====== */
+.letter-wrap {
+  display: inline-block;
+  text-align: left;
+  min-height: 220px;
+}
+.letter-text {
+  font-size: clamp(1rem, 2.8vw, 1.2rem);
+  line-height: 2.1;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  white-space: pre-wrap;
+  display: inline;
+}
+.cursor {
+  display: inline-block;
+  color: var(--pink);
+  font-weight: 300;
+  animation: blink 1s steps(2) infinite;
+}
+.cursor.hidden { display: none; }
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.next-btn {
+  margin-top: 32px;
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.next-btn.show {
+  opacity: 1;
+  animation: pulse 2.5s infinite;
+}
+
+/* ====== 核心问题屏 ====== */
+.big-question {
+  font-family: "Ma Shan Zheng", cursive;
+  font-size: clamp(1.8rem, 6vw, 3.2rem);
+  font-weight: 400;
+  background: linear-gradient(90deg, var(--pink-soft), var(--pink), #fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.5;
+  margin-bottom: 50px;
+  text-shadow: 0 0 40px rgba(255, 107, 157, 0.4);
+}
+
+.btn-row {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 60px;
+}
+
+.btn-yes {
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  padding: 16px 46px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff4757, #ff6b9d);
+  box-shadow: 0 8px 30px rgba(255, 71, 87, 0.6);
+  transition: transform 0.2s ease;
+  animation: pulse 2s infinite;
+}
+.btn-yes:hover { transform: scale(1.1); }
+
+.btn-no {
+  font-family: "Noto Serif SC", serif;
+  font-size: 1rem;
+  color: var(--text-dim);
+  padding: 12px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 40px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.06);
+  transition: opacity 0.3s ease;
+}
+.btn-no.dodge {
+  position: fixed;
+  z-index: 50;
+  transition: left 0.25s ease, top 0.25s ease, transform 0.25s ease, opacity 0.3s ease;
+}
+
+.tease {
+  margin-top: 40px;
+  min-height: 24px;
+  font-size: 0.95rem;
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.tease.show { opacity: 1; }
+
+/* ====== 接受屏 ====== */
+.final-title {
+  font-family: "Ma Shan Zheng", cursive;
+  font-size: clamp(2.2rem, 8vw, 4rem);
+  font-weight: 400;
+  background: linear-gradient(90deg, var(--gold), var(--pink), #fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 28px;
+  text-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+  animation: pop 0.8s ease;
+}
+@keyframes pop {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.final-text {
+  font-size: clamp(1rem, 2.8vw, 1.2rem);
+  line-height: 2.1;
+  color: var(--text);
+  margin-bottom: 30px;
+  animation: fadeUp 1s ease 0.3s both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hearts-row {
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  margin-bottom: 36px;
+  letter-spacing: 0.2em;
+  animation: floatHearts 3s ease-in-out infinite;
+}
+@keyframes floatHearts {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ====== 入场动画 ====== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s ease forwards;
+}
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.6s; }
+.delay-3 { animation-delay: 0.9s; }
+
+.hidden { opacity: 0 !important; pointer-events: none; }
+
+/* ====== 响应式 ====== */
+@media (max-width: 480px) {
+  .btn-row { gap: 18px; }
+  .btn-yes { padding: 14px 34px; font-size: 1rem; }
+  .card { padding: 30px 22px; }
+  .letter-wrap { min-height: 280px; }
+}
